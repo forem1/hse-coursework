@@ -1,0 +1,15 @@
+{"timestamp":"2026-11-28T10:12:01.000000+0000","event_type":"alert","src_ip":"185.220.101.45","dest_ip":"10.0.0.15","proto":"TCP","alert":{"signature":"ET SCAN Possible Nmap User-Agent Observed","severity":2,"category":"Attempted Information Leak"}}
+{"timestamp":"2026-11-28T10:12:04.000000+0000","event_type":"dns","src_ip":"185.220.101.45","dest_ip":"10.0.0.53","dns":{"type":"query","rrname":"update-check.badservice.example","rrtype":"A"}}
+{"timestamp":"2026-11-28T10:12:05.000000+0000","event_type":"dns","src_ip":"185.220.101.45","dest_ip":"10.0.0.53","dns":{"type":"query","rrname":"cdn.badservice.example","rrtype":"A"}}
+{"timestamp":"2026-11-28T10:12:06.000000+0000","event_type":"dns","src_ip":"185.220.101.45","dest_ip":"10.0.0.53","dns":{"type":"query","rrname":"api.badservice.example","rrtype":"A"}}
+{"timestamp":"2026-11-28T10:12:07.000000+0000","event_type":"dns","src_ip":"185.220.101.45","dest_ip":"10.0.0.53","dns":{"type":"query","rrname":"mail.badservice.example","rrtype":"A"}}
+{"timestamp":"2026-11-28T10:12:08.000000+0000","event_type":"dns","src_ip":"185.220.101.45","dest_ip":"10.0.0.53","dns":{"type":"query","rrname":"vpn.badservice.example","rrtype":"A"}}
+{"timestamp":"2026-11-28T10:15:22.000000+0000","event_type":"alert","src_ip":"45.33.32.156","dest_ip":"10.0.0.22","proto":"TCP","alert":{"signature":"ET POLICY Suspicious inbound SSH brute force pattern","severity":1,"category":"Attempted Administrator Privilege Gain"}}
+{"timestamp":"2026-11-28T10:15:40.000000+0000","event_type":"alert","src_ip":"45.33.32.156","dest_ip":"10.0.0.22","proto":"TCP","alert":{"signature":"ET SCAN Potential SSH Scan","severity":2,"category":"Attempted Information Leak"}}
+{"timestamp":"2026-11-28T10:18:01.000000+0000","event_type":"dns","src_ip":"203.0.113.50","dest_ip":"10.0.0.53","dns":{"type":"query","rrname":"normal-cdn.example","rrtype":"A"}}
+{"timestamp":"2026-11-28T10:20:11.000000+0000","event_type":"alert","src_ip":"198.51.100.77","dest_ip":"10.0.0.40","proto":"TCP","alert":{"signature":"ET EXPLOIT Possible Apache Struts probing","severity":1,"category":"Attempted User Privilege Gain"}}
+{"timestamp":"2026-11-28T10:20:15.000000+0000","event_type":"dns","src_ip":"198.51.100.77","dest_ip":"10.0.0.53","dns":{"type":"query","rrname":"payload.stage.example","rrtype":"A"}}
+{"timestamp":"2026-11-28T10:20:16.000000+0000","event_type":"dns","src_ip":"198.51.100.77","dest_ip":"10.0.0.53","dns":{"type":"query","rrname":"c2.stage.example","rrtype":"A"}}
+{"timestamp":"2026-11-28T10:20:17.000000+0000","event_type":"dns","src_ip":"198.51.100.77","dest_ip":"10.0.0.53","dns":{"type":"query","rrname":"drop.stage.example","rrtype":"A"}}
+{"timestamp":"2026-11-28T10:22:00.000000+0000","event_type":"alert","src_ip":"10.0.0.8","dest_ip":"8.8.8.8","proto":"UDP","alert":{"signature":"ET POLICY DNS query to public resolver","severity":3,"category":"Misc activity"}}
+{"timestamp":"2026-11-28T10:25:33.000000+0000","event_type":"alert","src_ip":"185.220.101.45","dest_ip":"10.0.0.15","proto":"TCP","alert":{"signature":"ET TROJAN Possible outbound C2 beacon","severity":1,"category":"A Network Trojan was Detected"}}

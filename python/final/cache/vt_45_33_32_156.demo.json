@@ -1,0 +1,17 @@
+{
+  "data": {
+    "id": "45.33.32.156",
+    "type": "ip_address",
+    "attributes": {
+      "reputation": -12,
+      "as_owner": "Demo Cloud Hosting",
+      "last_analysis_stats": {
+        "harmless": 55,
+        "malicious": 4,
+        "suspicious": 2,
+        "undetected": 10,
+        "timeout": 0
+      }
+    }
+  }
+}
