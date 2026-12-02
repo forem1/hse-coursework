@@ -1,0 +1,115 @@
+{
+  "lang": "ru",
+  "findings": [
+    {
+      "kind": "network",
+      "ip": "185.220.101.45",
+      "alerts": 2,
+      "dns_queries": 5,
+      "vt_malicious": 8,
+      "vt_suspicious": 3,
+      "vt_owner": "Example Tor Exit Demo ASN",
+      "severity": "high",
+      "action": "block_ip"
+    },
+    {
+      "kind": "network",
+      "ip": "198.51.100.77",
+      "alerts": 1,
+      "dns_queries": 3,
+      "vt_malicious": 6,
+      "vt_suspicious": 1,
+      "vt_owner": "Demo Probe Network",
+      "severity": "high",
+      "action": "block_ip"
+    },
+    {
+      "kind": "network",
+      "ip": "45.33.32.156",
+      "alerts": 2,
+      "dns_queries": 0,
+      "vt_malicious": 4,
+      "vt_suspicious": 2,
+      "vt_owner": "Demo Cloud Hosting",
+      "severity": "high",
+      "action": "block_ip"
+    },
+    {
+      "kind": "network",
+      "ip": "10.0.0.8",
+      "alerts": 1,
+      "dns_queries": 0,
+      "vt_malicious": 0,
+      "vt_suspicious": 0,
+      "vt_owner": null,
+      "severity": "medium",
+      "action": "block_ip"
+    },
+    {
+      "kind": "vulnerability",
+      "id": "CVE-2022-2274",
+      "title": "OpenSSL RSA Component Remote Code Execution Vulnerability",
+      "cvss": 10.0,
+      "severity": "high",
+      "action": "notify"
+    },
+    {
+      "kind": "vulnerability",
+      "id": "CVE-2022-2068",
+      "title": "CVE-2022-2068",
+      "cvss": 10.0,
+      "severity": "high",
+      "action": "notify"
+    },
+    {
+      "kind": "vulnerability",
+      "id": "CVE-2018-16395",
+      "title": "Incomplete Comparison with Missing Factors",
+      "cvss": 9.8,
+      "severity": "high",
+      "action": "notify"
+    },
+    {
+      "kind": "vulnerability",
+      "id": "CVE-2021-42013",
+      "title": "Apache Httpd < 2.4.51 : Path Traversal and Remote Code Execution in Apache HTTP Server 2.4.49 and 2.4.50 (incomplete fix of CVE-2021-41773)",
+      "cvss": 9.8,
+      "severity": "high",
+      "action": "notify"
+    },
+    {
+      "kind": "vulnerability",
+      "id": "CVE-2021-44790",
+      "title": "CVE-2021-44790",
+      "cvss": 9.8,
+      "severity": "high",
+      "action": "notify"
+    },
+    {
+      "kind": "vulnerability",
+      "id": "CVE-2023-25690",
+      "title": "CVE-2023-25690",
+      "cvss": 9.8,
+      "severity": "high",
+      "action": "notify"
+    },
+    {
+      "kind": "vulnerability",
+      "id": "CVE-2022-22720",
+      "title": "Apache HTTP Server Environment Issue Vulnerability (CNVD-2022-51061)",
+      "cvss": 9.8,
+      "severity": "high",
+      "action": "notify"
+    },
+    {
+      "kind": "vulnerability",
+      "id": "CVE-2022-23943",
+      "title": "Apache HTTP Server Buffer Overflow Vulnerability (CNVD-2022-41640)",
+      "cvss": 9.8,
+      "severity": "high",
+      "action": "notify"
+    }
+  ],
+  "llm_triage": "В логах шумные IP с алертами Suricata и частыми DNS, VirusTotal по части адресов тоже ругается. Имеет смысл временно заблокировать топ источников и посмотреть, с какими внутренними хостами они общались. В отчёте есть CVE OpenSSL с CVSS выше 7 - обновить сборки или изолировать сервисы на старых версиях. После блока ещё раз проверить DNS с этих же адресов.",
+  "finding_count": 12
+}

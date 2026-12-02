@@ -1,0 +1,17 @@
+{
+  "data": {
+    "id": "198.51.100.77",
+    "type": "ip_address",
+    "attributes": {
+      "reputation": -20,
+      "as_owner": "Demo Probe Network",
+      "last_analysis_stats": {
+        "harmless": 48,
+        "malicious": 6,
+        "suspicious": 1,
+        "undetected": 15,
+        "timeout": 0
+      }
+    }
+  }
+}

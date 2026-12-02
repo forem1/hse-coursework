@@ -1,0 +1,17 @@
+{
+  "data": {
+    "id": "185.220.101.45",
+    "type": "ip_address",
+    "attributes": {
+      "reputation": -45,
+      "as_owner": "Example Tor Exit Demo ASN",
+      "last_analysis_stats": {
+        "harmless": 40,
+        "malicious": 8,
+        "suspicious": 3,
+        "undetected": 20,
+        "timeout": 0
+      }
+    }
+  }
+}

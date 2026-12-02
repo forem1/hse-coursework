@@ -1,0 +1,13 @@
+kind,ip,id,title,cvss,alerts,dns_queries,vt_malicious,severity,action
+network,185.220.101.45,,,,2.0,5.0,8.0,high,block_ip
+network,198.51.100.77,,,,1.0,3.0,6.0,high,block_ip
+network,45.33.32.156,,,,2.0,0.0,4.0,high,block_ip
+network,10.0.0.8,,,,1.0,0.0,0.0,medium,block_ip
+vulnerability,,CVE-2022-2274,OpenSSL RSA Component Remote Code Execution Vulnerability,10.0,,,,high,notify
+vulnerability,,CVE-2022-2068,CVE-2022-2068,10.0,,,,high,notify
+vulnerability,,CVE-2018-16395,Incomplete Comparison with Missing Factors,9.8,,,,high,notify
+vulnerability,,CVE-2021-42013,Apache Httpd < 2.4.51 : Path Traversal and Remote Code Execution in Apache HTTP Server 2.4.49 and 2.4.50 (incomplete fix of CVE-2021-41773),9.8,,,,high,notify
+vulnerability,,CVE-2021-44790,CVE-2021-44790,9.8,,,,high,notify
+vulnerability,,CVE-2023-25690,CVE-2023-25690,9.8,,,,high,notify
+vulnerability,,CVE-2022-22720,Apache HTTP Server Environment Issue Vulnerability (CNVD-2022-51061),9.8,,,,high,notify
+vulnerability,,CVE-2022-23943,Apache HTTP Server Buffer Overflow Vulnerability (CNVD-2022-41640),9.8,,,,high,notify

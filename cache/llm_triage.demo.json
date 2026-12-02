@@ -1,0 +1,3 @@
+{
+  "text": "Several source IPs look noisy: lots of DNS and Suricata alerts, VT also marks some as malicious. Temporary block on the top IPs makes sense, then check what internal hosts they talked to. OpenSSL CVEs with CVSS above 7 are in the report - patch or isolate services that still use old builds. Keep watching DNS volume from the same sources after the block."
+}
