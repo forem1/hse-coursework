@@ -1,6 +1,12 @@
 import pandas as pd
 
 import config
+from analyze.risk import (
+    action_for_level,
+    network_risk_score,
+    risk_level,
+    vuln_risk_score,
+)
 
 
 def suspicious_ips(df: pd.DataFrame) -> pd.DataFrame:
@@ -31,11 +37,19 @@ def suspicious_ips(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def pick_ips_for_vt(hot: pd.DataFrame, limit: int | None = None) -> list[str]:
-    # VT quota: only top-N noisy IPs
+    # VT quota: only top-N noisy IPs from Suricata (correlation key = IP)
     limit = limit or config.VT_IP_LIMIT
     if hot.empty:
         return []
     return hot["src_ip"].head(limit).tolist()
+
+
+def _vuln_source_count(v: dict, fallback_counts: dict[str, int]) -> int:
+    src = str(v.get("source") or "")
+    if "+" in src:
+        return max(2, src.count("+") + 1)
+    cid = str(v.get("id") or "")
+    return max(1, fallback_counts.get(cid, 1))
 
 
 def build_findings(
@@ -43,40 +57,75 @@ def build_findings(
     vt_results: list[dict],
     vulns: list[dict],
 ) -> list[dict]:
+    """Correlate Suricata <-> VT by IP; Vulners audit hits get CVSS-based score."""
     findings = []
     vt_map = {r["ip"]: r for r in vt_results}
+    fallback_counts: dict[str, int] = {}
+    for v in vulns:
+        cid = str(v.get("id") or "")
+        if cid:
+            fallback_counts[cid] = fallback_counts.get(cid, 0) + 1
 
     for _, row in hot.iterrows():
         ip = row["src_ip"]
         vt = vt_map.get(ip, {})
         mal = int(vt.get("malicious") or 0)
         sus = int(vt.get("suspicious") or 0)
-        severity = "high" if mal >= 3 or row["alerts"] >= 2 else "medium"
-        if mal == 0 and row["alerts"] == 0 and row["dns_queries"] < config.DNS_QUERY_THRESHOLD:
+        alerts = int(row["alerts"])
+        dns_q = int(row["dns_queries"])
+        if mal == 0 and alerts == 0 and dns_q < config.DNS_QUERY_THRESHOLD:
             continue
+
+        score = network_risk_score(alerts, dns_q, mal, sus)
+        level = risk_level(score)
+        sources = ["suricata"]
+        if vt and not vt.get("skipped") and vt.get("raw_ok") is not False:
+            sources.append("virustotal")
+        elif vt and (mal or sus):
+            sources.append("virustotal")
+
         findings.append(
             {
                 "kind": "network",
                 "ip": ip,
-                "alerts": int(row["alerts"]),
-                "dns_queries": int(row["dns_queries"]),
+                "alerts": alerts,
+                "dns_queries": dns_q,
                 "vt_malicious": mal,
                 "vt_suspicious": sus,
                 "vt_owner": vt.get("as_owner"),
-                "severity": severity,
-                "action": "block_ip",
+                "risk_score": score,
+                "risk_level": level,
+                # keep old field for compatibility
+                "severity": level,
+                "correlated_sources": sources,
+                "action": action_for_level(level, "network"),
             }
         )
 
-    for v in vulns[:8]:
+    seen_cve: set[str] = set()
+    for v in vulns:
+        cid = str(v.get("id") or "")
+        if not cid or cid in seen_cve:
+            continue
+        seen_cve.add(cid)
+        if len(seen_cve) > 12:
+            break
+        cvss = float(v.get("cvss") or 0)
+        scount = _vuln_source_count(v, fallback_counts)
+        score = vuln_risk_score(cvss, scount)
+        level = risk_level(score)
         findings.append(
             {
                 "kind": "vulnerability",
-                "id": v.get("id"),
+                "id": cid,
                 "title": v.get("title"),
-                "cvss": v.get("cvss"),
-                "severity": "high" if float(v.get("cvss") or 0) >= 9 else "medium",
-                "action": "notify",
+                "cvss": cvss,
+                "source_count": scount,
+                "risk_score": score,
+                "risk_level": level,
+                "severity": level,
+                "correlated_sources": ["vulners"],
+                "action": action_for_level(level, "vulnerability"),
             }
         )
     return findings

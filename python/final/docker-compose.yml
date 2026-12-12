@@ -1,0 +1,24 @@
+services:
+  threat-monitor:
+    build: .
+    image: threat-monitor:local
+    container_name: threat-monitor
+    environment:
+      MPLBACKEND: Agg
+      REPORT_LANG: ${REPORT_LANG:-ru}
+      REPORT_FORMAT: ${REPORT_FORMAT:-both}
+      LOOP_HOURS: ${LOOP_HOURS:-0}
+    volumes:
+      - ./logs:/app/logs:ro
+      - ./output:/app/output
+      - ./cache:/app/cache
+    # default = demo (no keys). live example:
+    #   docker compose run --rm --env-file .env threat-monitor python main.py --lang ru --no-wait
+    command: ["python", "main.py", "--demo"]
+
+  # optional one-shot tests
+  test:
+    build: .
+    image: threat-monitor:local
+    profiles: ["test"]
+    command: ["pytest", "-q"]

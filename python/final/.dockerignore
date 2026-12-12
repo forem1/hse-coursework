@@ -1,0 +1,14 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.git/
+.gitignore
+output/monitor.log
+screenshots/
+docs/
+*.md
+!README.md

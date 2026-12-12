@@ -1,6 +1,8 @@
 import argparse
+import logging
 import sys
 import time
+from pathlib import Path
 
 import config
 from analyze.threats import build_findings, pick_ips_for_vt, suspicious_ips
@@ -13,19 +15,47 @@ from report.export import save_reports
 from respond.actions import react
 from respond.telegram_notify import send_with_ack
 
+log = logging.getLogger("threat_monitor")
 
-def run(demo: bool = False, wait_tg: bool = True, lang: str = "ru") -> int:
+
+def setup_logging(verbose: bool = False) -> None:
+    config.OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    level = logging.DEBUG if verbose else logging.INFO
+    root = logging.getLogger()
+    root.handlers.clear()
+    root.setLevel(level)
+    fmt = logging.Formatter("%(asctime)s [%(levelname)s] %(name)s: %(message)s")
+    sh = logging.StreamHandler()
+    sh.setFormatter(fmt)
+    sh.setLevel(level)
+    root.addHandler(sh)
+    fh = logging.FileHandler(config.LOG_FILE, encoding="utf-8")
+    fh.setFormatter(fmt)
+    fh.setLevel(level)
+    root.addHandler(fh)
+
+
+def run(
+    demo: bool = False,
+    wait_tg: bool = True,
+    lang: str = "ru",
+    report_format: str | None = None,
+) -> int:
     lang = (lang or "ru").lower()
     if lang not in ("ru", "en"):
         lang = "ru"
     config.REPORT_LANG = lang
+    fmt = report_format or config.REPORT_FORMAT
 
-    # --demo uses cache; live skips sources with no key/file
     mode = "demo" if demo else "live"
     print(f"=== threat monitor ({mode}, lang={lang}) ===")
+    log.info("start mode=%s lang=%s logs=%s cvss>=%s format=%s", mode, lang, config.LOGS_PATH, config.CVSS_THRESHOLD, fmt)
 
+    # --demo uses cache; live skips sources with no key/file
     if not config.LOGS_PATH.exists():
-        print(f"[suricata] skip - no file {config.LOGS_PATH}")
+        msg = f"[suricata] skip - no file {config.LOGS_PATH}"
+        print(msg)
+        log.warning(msg)
         events = []
         df = events_to_frame(events)
     else:
@@ -39,20 +69,35 @@ def run(demo: bool = False, wait_tg: bool = True, lang: str = "ru") -> int:
 
     ips = pick_ips_for_vt(hot)
     print(f"VT check: {ips}")
-    vt_results = check_ips(ips, demo=demo)
+    try:
+        vt_results = check_ips(ips, demo=demo)
+    except Exception as e:
+        log.exception("VT failed, continue without it: %s", e)
+        print(f"[VT] error, continue: {e}")
+        vt_results = []
     for r in vt_results:
         print(
             f"  {r.get('ip')}: malicious={r.get('malicious')} "
             f"suspicious={r.get('suspicious')} owner={r.get('as_owner')}"
         )
 
-    vulns = search_vulns(demo=demo)
+    try:
+        vulns = search_vulns(demo=demo)
+    except Exception as e:
+        log.exception("Vulners failed, continue without it: %s", e)
+        print(f"[vulners] error, continue: {e}")
+        vulns = []
     print(f"vulners high CVSS: {len(vulns)}")
     for v in vulns[:5]:
         print(f"  {v.get('id')} cvss={v.get('cvss')} {v.get('title')}")
 
     findings = build_findings(hot, vt_results, vulns)
     print(f"findings: {len(findings)}")
+    for f in findings[:5]:
+        print(
+            f"  {f.get('kind')} level={f.get('risk_level')} "
+            f"score={f.get('risk_score')} action={f.get('action')}"
+        )
 
     llm_text = triage(findings, demo=demo, lang=lang)
     print("--- llm triage ---")
@@ -61,10 +106,14 @@ def run(demo: bool = False, wait_tg: bool = True, lang: str = "ru") -> int:
     print("--- respond ---")
     react(findings)
 
-    csv_path, json_path = save_reports(findings, llm_text, config.OUTPUT_DIR)
-    chart_paths = save_charts(hot, vulns, config.OUTPUT_DIR, lang=lang)
-    print(f"report: {csv_path}")
-    print(f"report: {json_path}")
+    report_paths = save_reports(
+        findings, llm_text, config.OUTPUT_DIR, fmt=fmt, events=events
+    )
+    chart_paths = save_charts(
+        hot, vulns, config.OUTPUT_DIR, lang=lang, findings=findings
+    )
+    for p in report_paths:
+        print(f"report: {p}")
     for p in chart_paths:
         print(f"chart: {p}")
 
@@ -94,6 +143,7 @@ def run(demo: bool = False, wait_tg: bool = True, lang: str = "ru") -> int:
         print(f"telegram: {tg}")
 
     print("=== done ===")
+    log.info("done findings=%s", len(findings))
     return 0
 
 
@@ -115,21 +165,63 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="language for LLM/Telegram text (default: REPORT_LANG or ru)",
     )
+    parser.add_argument(
+        "--logs",
+        type=str,
+        default=None,
+        help="path to Suricata eve.json (default: logs/eve.json)",
+    )
+    parser.add_argument(
+        "--cvss",
+        type=float,
+        default=None,
+        help="minimum CVSS for Vulners findings (default: 7.0)",
+    )
+    parser.add_argument(
+        "--format",
+        dest="report_format",
+        choices=("csv", "json", "both"),
+        default=None,
+        help="report format: csv, json or both (default: both)",
+    )
+    parser.add_argument(
+        "-v",
+        "--verbose",
+        action="store_true",
+        help="debug logging",
+    )
     args = parser.parse_args(argv)
+
+    setup_logging(verbose=args.verbose)
+    config.apply_cli_overrides(
+        logs=args.logs,
+        cvss=args.cvss,
+        report_format=args.report_format,
+    )
+
     lang = args.lang or config.REPORT_LANG or "ru"
     wait_tg = not args.no_wait
     hours = float(config.LOOP_HOURS or 0)
 
     if hours <= 0:
-        return run(demo=args.demo, wait_tg=wait_tg, lang=lang)
+        return run(
+            demo=args.demo,
+            wait_tg=wait_tg,
+            lang=lang,
+            report_format=args.report_format,
+        )
 
-    # keep process alive; do not block on TG ACK between cycles
     print(f"[loop] every {hours} hour(s), Ctrl+C to stop")
     n = 0
     while True:
         n += 1
         print(f"\n=== cycle {n} ===")
-        code = run(demo=args.demo, wait_tg=False, lang=lang)
+        code = run(
+            demo=args.demo,
+            wait_tg=False,
+            lang=lang,
+            report_format=args.report_format,
+        )
         if code != 0:
             return code
         sleep_s = hours * 3600

@@ -1,10 +1,13 @@
 import json
+import logging
 import re
 from pathlib import Path
 
 import requests
 
 import config
+
+log = logging.getLogger(__name__)
 
 CVE_RE = re.compile(r"^CVE-(\d{4})-\d+$", re.I)
 
@@ -169,6 +172,25 @@ def _from_caches() -> list[dict]:
     return _merge(parts)
 
 
+def _handle_audit(name: str, resp: requests.Response, live_path: Path, demo_path: Path) -> list[dict]:
+    if resp.status_code == 429:
+        log.warning("vulners %s rate limit 429", name)
+        print(f"[vulners] {name} rate limit 429")
+        return []
+    if resp.status_code != 200:
+        log.warning("vulners %s http %s", name, resp.status_code)
+        print(f"[vulners] {name} http {resp.status_code}")
+        return []
+    payload = resp.json()
+    _write_cache(live_path, payload)
+    if not demo_path.exists():
+        _write_cache(demo_path, payload)
+    got = _extract(payload, config.CVSS_THRESHOLD, name)
+    log.info("vulners %s ok, high CVSS: %s", name, len(got))
+    print(f"[vulners] {name} ok, high CVSS: {len(got)}")
+    return got
+
+
 def search_vulns(query: str | None = None, demo: bool = False) -> list[dict]:
     _ = query or config.VULNERS_QUERY
 
@@ -176,6 +198,7 @@ def search_vulns(query: str | None = None, demo: bool = False) -> list[dict]:
         return _from_caches()
 
     if not config.VULNERS_API_KEY:
+        log.warning("vulners skip - no VULNERS_API_KEY")
         print("[vulners] skip - no VULNERS_API_KEY")
         return []
 
@@ -189,34 +212,25 @@ def search_vulns(query: str | None = None, demo: bool = False) -> list[dict]:
     parts: list[dict] = []
     try:
         r_soft = _post(SOFTWARE_URL, _software_body(), headers)
-        if r_soft.status_code == 200:
-            payload = r_soft.json()
-            _write_cache(CACHE_SOFT_LIVE, payload)
-            if not CACHE_SOFT_DEMO.exists():
-                _write_cache(CACHE_SOFT_DEMO, payload)
-            got = _extract(payload, config.CVSS_THRESHOLD, "audit/software")
-            print(f"[vulners] audit/software ok, high CVSS: {len(got)}")
-            parts.extend(got)
-        else:
-            print(f"[vulners] audit/software http {r_soft.status_code}")
-
+        parts.extend(
+            _handle_audit("audit/software", r_soft, CACHE_SOFT_LIVE, CACHE_SOFT_DEMO)
+        )
         r_host = _post(HOST_URL, _host_body(), headers)
-        if r_host.status_code == 200:
-            payload = r_host.json()
-            _write_cache(CACHE_HOST_LIVE, payload)
-            if not CACHE_HOST_DEMO.exists():
-                _write_cache(CACHE_HOST_DEMO, payload)
-            got = _extract(payload, config.CVSS_THRESHOLD, "audit/host")
-            print(f"[vulners] audit/host ok, high CVSS: {len(got)}")
-            parts.extend(got)
-        else:
-            print(f"[vulners] audit/host http {r_host.status_code}")
+        parts.extend(
+            _handle_audit("audit/host", r_host, CACHE_HOST_LIVE, CACHE_HOST_DEMO)
+        )
+    except requests.Timeout as e:
+        log.error("vulners timeout: %s", e)
+        print(f"[vulners] timeout ({e})")
     except requests.RequestException as e:
+        log.error("vulners request failed: %s", e)
         print(f"[vulners] request failed ({e})")
 
     merged = _merge(parts)
     if not merged:
+        log.warning("vulners empty live result, using cache")
         print("[vulners] empty live result, using cache")
         return _from_caches()
+    log.info("vulners merged unique CVE: %s", len(merged))
     print(f"[vulners] merged unique CVE: {len(merged)}")
     return merged

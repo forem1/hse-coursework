@@ -59,7 +59,7 @@ def send_with_ack(
 
     # bot API has no read receipts, so ACK via callback button
     ack_data = f"ack_{int(time.time())}"
-    btn = "Подтвердил" if lang == "ru" else "Confirm"
+    btn = "Подтвердил" if lang == "ru" else "Ack"
     keyboard = {
         "inline_keyboard": [[{"text": btn, "callback_data": ack_data}]]
     }

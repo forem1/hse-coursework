@@ -1,0 +1,470 @@
+{
+  "project_id": "threat-monitor",
+  "title": "Threat monitor run",
+  "description": "Exported from final-threat-monitor at 2026-12-12T18:40:55Z. Timelines: raw Suricata eve events + scored findings.",
+  "timelines": [
+    {
+      "timeline_id": "suricata",
+      "description": "Raw Suricata events from eve.json",
+      "events": [
+        {
+          "event_id": "suricata-0001",
+          "source_id": "suricata",
+          "description": "Suricata alert src=185.220.101.45 dst=10.0.0.15 sev=2: ET SCAN Possible Nmap User-Agent Observed",
+          "time": {
+            "type": "exact",
+            "calendar": {
+              "year": 2026,
+              "month": 11,
+              "day": 28,
+              "hour": 10,
+              "minute": 12,
+              "second": 1,
+              "millisecond": 0,
+              "tz_offset_minutes": 0
+            },
+            "sequence": 1
+          }
+        },
+        {
+          "event_id": "suricata-0002",
+          "source_id": "suricata",
+          "description": "Suricata dns src=185.220.101.45 query=update-check.badservice.example",
+          "time": {
+            "type": "exact",
+            "calendar": {
+              "year": 2026,
+              "month": 11,
+              "day": 28,
+              "hour": 10,
+              "minute": 12,
+              "second": 4,
+              "millisecond": 0,
+              "tz_offset_minutes": 0
+            },
+            "sequence": 2
+          }
+        },
+        {
+          "event_id": "suricata-0003",
+          "source_id": "suricata",
+          "description": "Suricata dns src=185.220.101.45 query=cdn.badservice.example",
+          "time": {
+            "type": "exact",
+            "calendar": {
+              "year": 2026,
+              "month": 11,
+              "day": 28,
+              "hour": 10,
+              "minute": 12,
+              "second": 5,
+              "millisecond": 0,
+              "tz_offset_minutes": 0
+            },
+            "sequence": 3
+          }
+        },
+        {
+          "event_id": "suricata-0004",
+          "source_id": "suricata",
+          "description": "Suricata dns src=185.220.101.45 query=api.badservice.example",
+          "time": {
+            "type": "exact",
+            "calendar": {
+              "year": 2026,
+              "month": 11,
+              "day": 28,
+              "hour": 10,
+              "minute": 12,
+              "second": 6,
+              "millisecond": 0,
+              "tz_offset_minutes": 0
+            },
+            "sequence": 4
+          }
+        },
+        {
+          "event_id": "suricata-0005",
+          "source_id": "suricata",
+          "description": "Suricata dns src=185.220.101.45 query=mail.badservice.example",
+          "time": {
+            "type": "exact",
+            "calendar": {
+              "year": 2026,
+              "month": 11,
+              "day": 28,
+              "hour": 10,
+              "minute": 12,
+              "second": 7,
+              "millisecond": 0,
+              "tz_offset_minutes": 0
+            },
+            "sequence": 5
+          }
+        },
+        {
+          "event_id": "suricata-0006",
+          "source_id": "suricata",
+          "description": "Suricata dns src=185.220.101.45 query=vpn.badservice.example",
+          "time": {
+            "type": "exact",
+            "calendar": {
+              "year": 2026,
+              "month": 11,
+              "day": 28,
+              "hour": 10,
+              "minute": 12,
+              "second": 8,
+              "millisecond": 0,
+              "tz_offset_minutes": 0
+            },
+            "sequence": 6
+          }
+        },
+        {
+          "event_id": "suricata-0007",
+          "source_id": "suricata",
+          "description": "Suricata alert src=45.33.32.156 dst=10.0.0.22 sev=1: ET POLICY Suspicious inbound SSH brute force pattern",
+          "time": {
+            "type": "exact",
+            "calendar": {
+              "year": 2026,
+              "month": 11,
+              "day": 28,
+              "hour": 10,
+              "minute": 15,
+              "second": 22,
+              "millisecond": 0,
+              "tz_offset_minutes": 0
+            },
+            "sequence": 7
+          }
+        },
+        {
+          "event_id": "suricata-0008",
+          "source_id": "suricata",
+          "description": "Suricata alert src=45.33.32.156 dst=10.0.0.22 sev=2: ET SCAN Potential SSH Scan",
+          "time": {
+            "type": "exact",
+            "calendar": {
+              "year": 2026,
+              "month": 11,
+              "day": 28,
+              "hour": 10,
+              "minute": 15,
+              "second": 40,
+              "millisecond": 0,
+              "tz_offset_minutes": 0
+            },
+            "sequence": 8
+          }
+        },
+        {
+          "event_id": "suricata-0009",
+          "source_id": "suricata",
+          "description": "Suricata dns src=203.0.113.50 query=normal-cdn.example",
+          "time": {
+            "type": "exact",
+            "calendar": {
+              "year": 2026,
+              "month": 11,
+              "day": 28,
+              "hour": 10,
+              "minute": 18,
+              "second": 1,
+              "millisecond": 0,
+              "tz_offset_minutes": 0
+            },
+            "sequence": 9
+          }
+        },
+        {
+          "event_id": "suricata-0010",
+          "source_id": "suricata",
+          "description": "Suricata alert src=198.51.100.77 dst=10.0.0.40 sev=1: ET EXPLOIT Possible Apache Struts probing",
+          "time": {
+            "type": "exact",
+            "calendar": {
+              "year": 2026,
+              "month": 11,
+              "day": 28,
+              "hour": 10,
+              "minute": 20,
+              "second": 11,
+              "millisecond": 0,
+              "tz_offset_minutes": 0
+            },
+            "sequence": 10
+          }
+        },
+        {
+          "event_id": "suricata-0011",
+          "source_id": "suricata",
+          "description": "Suricata dns src=198.51.100.77 query=payload.stage.example",
+          "time": {
+            "type": "exact",
+            "calendar": {
+              "year": 2026,
+              "month": 11,
+              "day": 28,
+              "hour": 10,
+              "minute": 20,
+              "second": 15,
+              "millisecond": 0,
+              "tz_offset_minutes": 0
+            },
+            "sequence": 11
+          }
+        },
+        {
+          "event_id": "suricata-0012",
+          "source_id": "suricata",
+          "description": "Suricata dns src=198.51.100.77 query=c2.stage.example",
+          "time": {
+            "type": "exact",
+            "calendar": {
+              "year": 2026,
+              "month": 11,
+              "day": 28,
+              "hour": 10,
+              "minute": 20,
+              "second": 16,
+              "millisecond": 0,
+              "tz_offset_minutes": 0
+            },
+            "sequence": 12
+          }
+        },
+        {
+          "event_id": "suricata-0013",
+          "source_id": "suricata",
+          "description": "Suricata dns src=198.51.100.77 query=drop.stage.example",
+          "time": {
+            "type": "exact",
+            "calendar": {
+              "year": 2026,
+              "month": 11,
+              "day": 28,
+              "hour": 10,
+              "minute": 20,
+              "second": 17,
+              "millisecond": 0,
+              "tz_offset_minutes": 0
+            },
+            "sequence": 13
+          }
+        },
+        {
+          "event_id": "suricata-0014",
+          "source_id": "suricata",
+          "description": "Suricata alert src=10.0.0.8 dst=8.8.8.8 sev=3: ET POLICY DNS query to public resolver",
+          "time": {
+            "type": "exact",
+            "calendar": {
+              "year": 2026,
+              "month": 11,
+              "day": 28,
+              "hour": 10,
+              "minute": 22,
+              "second": 0,
+              "millisecond": 0,
+              "tz_offset_minutes": 0
+            },
+            "sequence": 14
+          }
+        },
+        {
+          "event_id": "suricata-0015",
+          "source_id": "suricata",
+          "description": "Suricata alert src=185.220.101.45 dst=10.0.0.15 sev=1: ET TROJAN Possible outbound C2 beacon",
+          "time": {
+            "type": "exact",
+            "calendar": {
+              "year": 2026,
+              "month": 11,
+              "day": 28,
+              "hour": 10,
+              "minute": 25,
+              "second": 33,
+              "millisecond": 0,
+              "tz_offset_minutes": 0
+            },
+            "sequence": 15
+          }
+        }
+      ]
+    },
+    {
+      "timeline_id": "findings",
+      "description": "Scored findings (network + vulnerability)",
+      "events": [
+        {
+          "event_id": "finding-net-185.220.101.45-1",
+          "source_id": "threat_monitor",
+          "description": "Finding network ip=185.220.101.45 level=critical score=100.0 action=block_ip alerts=2 dns=5 vt_malicious=14 sources=['suricata', 'virustotal']",
+          "time": {
+            "type": "none",
+            "sequence": 1
+          }
+        },
+        {
+          "event_id": "finding-net-198.51.100.77-2",
+          "source_id": "threat_monitor",
+          "description": "Finding network ip=198.51.100.77 level=medium score=16.0 action=notify alerts=1 dns=3 vt_malicious=0 sources=['suricata', 'virustotal']",
+          "time": {
+            "type": "none",
+            "sequence": 2
+          }
+        },
+        {
+          "event_id": "finding-net-45.33.32.156-3",
+          "source_id": "threat_monitor",
+          "description": "Finding network ip=45.33.32.156 level=medium score=36.0 action=notify alerts=2 dns=0 vt_malicious=2 sources=['suricata', 'virustotal']",
+          "time": {
+            "type": "none",
+            "sequence": 3
+          }
+        },
+        {
+          "event_id": "finding-net-10.0.0.8-4",
+          "source_id": "threat_monitor",
+          "description": "Finding network ip=10.0.0.8 level=low score=10.0 action=log alerts=1 dns=0 vt_malicious=0 sources=['suricata']",
+          "time": {
+            "type": "none",
+            "sequence": 4
+          }
+        },
+        {
+          "event_id": "finding-vuln-CVE-2022-2274-5",
+          "source_id": "threat_monitor",
+          "description": "Finding vulnerability id=CVE-2022-2274 level=critical score=90.0 cvss=10.0 action=notify title=OpenSSL RSA Component Remote Code Execution Vulnerability",
+          "time": {
+            "type": "none",
+            "sequence": 5
+          }
+        },
+        {
+          "event_id": "finding-vuln-CVE-2022-2068-6",
+          "source_id": "threat_monitor",
+          "description": "Finding vulnerability id=CVE-2022-2068 level=critical score=90.0 cvss=10.0 action=notify title=CVE-2022-2068",
+          "time": {
+            "type": "none",
+            "sequence": 6
+          }
+        },
+        {
+          "event_id": "finding-vuln-CVE-2018-16395-7",
+          "source_id": "threat_monitor",
+          "description": "Finding vulnerability id=CVE-2018-16395 level=critical score=88.4 cvss=9.8 action=notify title=Incomplete Comparison with Missing Factors",
+          "time": {
+            "type": "none",
+            "sequence": 7
+          }
+        },
+        {
+          "event_id": "finding-vuln-CVE-2023-49210-8",
+          "source_id": "threat_monitor",
+          "description": "Finding vulnerability id=CVE-2023-49210 level=critical score=78.4 cvss=9.8 action=notify title=openssl npm package vulnerable to command execution",
+          "time": {
+            "type": "none",
+            "sequence": 8
+          }
+        },
+        {
+          "event_id": "finding-vuln-CVE-2021-42013-9",
+          "source_id": "threat_monitor",
+          "description": "Finding vulnerability id=CVE-2021-42013 level=critical score=88.4 cvss=9.8 action=notify title=Apache Httpd < 2.4.51 : Path Traversal and Remote Code Execution in Apache HTTP Server 2.4.49 and 2.4.50 (incomplete fix of CVE-2021-41773)",
+          "time": {
+            "type": "none",
+            "sequence": 9
+          }
+        },
+        {
+          "event_id": "finding-vuln-CVE-2021-44790-10",
+          "source_id": "threat_monitor",
+          "description": "Finding vulnerability id=CVE-2021-44790 level=critical score=88.4 cvss=9.8 action=notify title=CVE-2021-44790",
+          "time": {
+            "type": "none",
+            "sequence": 10
+          }
+        },
+        {
+          "event_id": "finding-vuln-CVE-2023-25690-11",
+          "source_id": "threat_monitor",
+          "description": "Finding vulnerability id=CVE-2023-25690 level=critical score=88.4 cvss=9.8 action=notify title=CVE-2023-25690",
+          "time": {
+            "type": "none",
+            "sequence": 11
+          }
+        },
+        {
+          "event_id": "finding-vuln-CVE-2022-22720-12",
+          "source_id": "threat_monitor",
+          "description": "Finding vulnerability id=CVE-2022-22720 level=critical score=88.4 cvss=9.8 action=notify title=Apache HTTP Server Environment Issue Vulnerability (CNVD-2022-51061)",
+          "time": {
+            "type": "none",
+            "sequence": 12
+          }
+        },
+        {
+          "event_id": "finding-vuln-CVE-2022-23943-13",
+          "source_id": "threat_monitor",
+          "description": "Finding vulnerability id=CVE-2022-23943 level=critical score=88.4 cvss=9.8 action=notify title=Apache HTTP Server Buffer Overflow Vulnerability (CNVD-2022-41640)",
+          "time": {
+            "type": "none",
+            "sequence": 13
+          }
+        },
+        {
+          "event_id": "finding-vuln-CVE-2022-31813-14",
+          "source_id": "threat_monitor",
+          "description": "Finding vulnerability id=CVE-2022-31813 level=critical score=88.4 cvss=9.8 action=notify title=Apache Httpd < 2.4.54 : mod_proxy X-Forwarded-For dropped by hop-by-hop mechanism",
+          "time": {
+            "type": "none",
+            "sequence": 14
+          }
+        },
+        {
+          "event_id": "finding-vuln-CVE-2024-38474-15",
+          "source_id": "threat_monitor",
+          "description": "Finding vulnerability id=CVE-2024-38474 level=critical score=88.4 cvss=9.8 action=notify title=Apache HTTP Server Code Execution Vulnerability",
+          "time": {
+            "type": "none",
+            "sequence": 15
+          }
+        },
+        {
+          "event_id": "finding-vuln-CVE-2024-38476-16",
+          "source_id": "threat_monitor",
+          "description": "Finding vulnerability id=CVE-2024-38476 level=critical score=88.4 cvss=9.8 action=notify title=Apache HTTP Server Information Disclosure Vulnerability (CNVD-2024-36391)",
+          "time": {
+            "type": "none",
+            "sequence": 16
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "suricata",
+      "description": "Suricata eve.json NDJSON",
+      "reference": "file://logs/eve.json"
+    },
+    {
+      "source_id": "virustotal",
+      "description": "VirusTotal IP reputation (correlated)",
+      "reference": "https://www.virustotal.com/"
+    },
+    {
+      "source_id": "vulners",
+      "description": "Vulners audit/software + audit/host",
+      "reference": "https://vulners.com/"
+    },
+    {
+      "source_id": "threat_monitor",
+      "description": "Aggregated findings with risk_score / risk_level",
+      "reference": "local://analyze"
+    }
+  ]
+}
