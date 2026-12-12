@@ -7,3 +7,4 @@ cache/*.live.json
 .venv/
 venv/
 output/_demo_smoke.txt
+.dockerignore.bak
