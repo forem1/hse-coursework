@@ -1,3 +1,5 @@
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)[![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)[![Pytest](https://img.shields.io/badge/Pytest-passing-0A9EDC?logo=pytest&logoColor=white)](https://docs.pytest.org/)[![Sequolog](https://img.shields.io/badge/Sequolog-supported-2ea44f)](https://github.com/forem1/sequolog)
+
 **english version below**
 
 > `Я очень не люблю писать документацию, так что она была сгенерирована при помощи ИИ. Извините :(` 
