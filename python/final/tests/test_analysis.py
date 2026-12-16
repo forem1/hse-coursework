@@ -17,8 +17,12 @@ from collect.suricata import load_events
 def test_network_risk_score_uses_multiple_factors():
     low = network_risk_score(alerts=0, dns_queries=1, vt_malicious=0, vt_suspicious=0)
     high = network_risk_score(alerts=3, dns_queries=5, vt_malicious=8, vt_suspicious=2)
+    with_abuse = network_risk_score(
+        alerts=0, dns_queries=0, vt_malicious=0, abuse_confidence=100
+    )
     assert low < high
     assert high == 100 or high > 70
+    assert with_abuse == 40
 
 
 def test_risk_level_thresholds():
@@ -105,8 +109,47 @@ def test_suricata_skips_bad_lines(tmp_path: Path):
     assert events[0]["src_ip"] == "9.9.9.9"
 
 
+def test_blacklist_export_for_routers(tmp_path: Path):
+    from report.blacklist import save_blacklist
+
+    findings = [
+        {
+            "kind": "network",
+            "ip": "1.2.3.4",
+            "risk_score": 90,
+            "risk_level": "critical",
+            "action": "block_ip",
+            "correlated_sources": ["suricata", "abuseipdb"],
+            "abuse_confidence": 88,
+        },
+        {
+            "kind": "network",
+            "ip": "10.0.0.8",
+            "risk_score": 10,
+            "risk_level": "low",
+            "action": "log",
+        },
+        {
+            "kind": "vulnerability",
+            "id": "CVE-1",
+            "risk_level": "critical",
+            "action": "notify",
+        },
+    ]
+    paths = save_blacklist(findings, tmp_path)
+    txt = (tmp_path / "blacklist.txt").read_text(encoding="utf-8")
+    data = json.loads((tmp_path / "blacklist.json").read_text(encoding="utf-8"))
+    assert "1.2.3.4" in txt
+    assert "10.0.0.8" not in txt
+    assert data["count"] == 1
+    assert data["entries"][0]["action"] == "block"
+    assert "MikroTik" in data["description"] or "router" in data["description"].lower()
+    assert len(paths) == 2
+
+
 def test_sequolog_export_shape(tmp_path: Path):
     from report.sequolog_export import build_sequolog_project, save_sequolog_project
+
 
     events = [
         {

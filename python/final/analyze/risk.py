@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 
-# Network: Suricata noise + VirusTotal hits (both factors required by the rubric).
-# score = alerts*10 + dns_queries*2 + vt_malicious*8 + vt_suspicious*3  (cap 100)
+# Network: Suricata noise + VirusTotal + optional AbuseIPDB.
+# score = alerts*10 + dns_queries*2 + vt_malicious*8 + vt_suspicious*3
+#         + min(40, abuse_confidence*0.4)  (cap 100)
 #
 # Vulnerability: CVSS + how many audit sources reported it.
 # score = cvss*8 + source_bonus  (cap 100); source_bonus = 10 if seen in 2+ audits else 0
@@ -15,12 +16,15 @@ def network_risk_score(
     dns_queries: int,
     vt_malicious: int,
     vt_suspicious: int = 0,
+    abuse_confidence: int = 0,
 ) -> float:
+    abuse = min(40.0, float(abuse_confidence or 0) * 0.4)
     raw = (
         int(alerts) * 10
         + int(dns_queries) * 2
         + int(vt_malicious) * 8
         + int(vt_suspicious) * 3
+        + abuse
     )
     return float(min(100, max(0, raw)))
 

@@ -756,3 +756,29 @@
 2026-12-12 19:40:55,035 [INFO] report.export: wrote C:\Users\Andrei\hse\python\final-threat-monitor\output\report.csv
 2026-12-12 19:40:55,036 [INFO] report.export: wrote C:\Users\Andrei\hse\python\final-threat-monitor\output\report.json
 2026-12-12 19:40:55,038 [INFO] report.sequolog_export: wrote sequolog project C:\Users\Andrei\hse\python\final-threat-monitor\output\sequolog_project.json
+2026-12-15 20:31:02,521 [INFO] threat_monitor: start mode=demo lang=ru logs=C:\Users\Andrei\hse\python\final-threat-monitor\logs\eve.json cvss>=7.0 format=both
+2026-12-15 20:31:02,522 [INFO] collect.suricata: suricata: loaded 15 events from C:\Users\Andrei\hse\python\final-threat-monitor\logs\eve.json
+2026-12-15 20:31:02,573 [WARNING] respond.actions: [BLOCK] 185.220.101.45 level=critical score=100.0 - alerts=2, dns=5, vt_malicious=8 (sources=['suricata', 'virustotal', 'abuseipdb'])
+2026-12-15 20:31:02,573 [WARNING] respond.actions: [NOTIFY] critical network threat 185.220.101.45 score=100.0 - simulated firewall block + alert
+2026-12-15 20:31:02,574 [WARNING] respond.actions: [BLOCK] 198.51.100.77 level=critical score=89.0 - alerts=1, dns=3, vt_malicious=6 (sources=['suricata', 'virustotal', 'abuseipdb'])
+2026-12-15 20:31:02,574 [WARNING] respond.actions: [NOTIFY] critical network threat 198.51.100.77 score=89.0 - simulated firewall block + alert
+2026-12-15 20:31:02,574 [WARNING] respond.actions: [BLOCK] 45.33.32.156 level=critical score=70.0 - alerts=2, dns=0, vt_malicious=4 (sources=['suricata', 'virustotal', 'abuseipdb'])
+2026-12-15 20:31:02,574 [WARNING] respond.actions: [NOTIFY] critical network threat 45.33.32.156 score=70.0 - simulated firewall block + alert
+2026-12-15 20:31:02,574 [INFO] respond.actions: [LOG] 10.0.0.8 level=low score=10.0 alerts=1 vt_malicious=0
+2026-12-15 20:31:02,574 [WARNING] respond.actions: [ALERT] CVE-2022-2274 level=critical score=90.0 cvss=10.0 - OpenSSL RSA Component Remote Code Execution Vulnerability
+2026-12-15 20:31:02,574 [WARNING] respond.actions: [ALERT] CVE-2022-2068 level=critical score=90.0 cvss=10.0 - CVE-2022-2068
+2026-12-15 20:31:02,574 [WARNING] respond.actions: [ALERT] CVE-2018-16395 level=critical score=88.4 cvss=9.8 - Incomplete Comparison with Missing Factors
+2026-12-15 20:31:02,574 [WARNING] respond.actions: [ALERT] CVE-2021-42013 level=critical score=88.4 cvss=9.8 - Apache Httpd < 2.4.51 : Path Traversal and Remote Code Execution in Apache HTTP Server 2.4.49 and 2.4.50 (incomplete fix of CVE-2021-41773)
+2026-12-15 20:31:02,574 [WARNING] respond.actions: [ALERT] CVE-2021-44790 level=critical score=88.4 cvss=9.8 - CVE-2021-44790
+2026-12-15 20:31:02,574 [WARNING] respond.actions: [ALERT] CVE-2023-25690 level=critical score=88.4 cvss=9.8 - CVE-2023-25690
+2026-12-15 20:31:02,574 [WARNING] respond.actions: [ALERT] CVE-2022-22720 level=critical score=88.4 cvss=9.8 - Apache HTTP Server Environment Issue Vulnerability (CNVD-2022-51061)
+2026-12-15 20:31:02,574 [WARNING] respond.actions: [ALERT] CVE-2022-23943 level=critical score=88.4 cvss=9.8 - Apache HTTP Server Buffer Overflow Vulnerability (CNVD-2022-41640)
+2026-12-15 20:31:02,574 [WARNING] respond.actions: [ALERT] CVE-2022-31813 level=critical score=88.4 cvss=9.8 - Apache Httpd < 2.4.54 : mod_proxy X-Forwarded-For dropped by hop-by-hop mechanism
+2026-12-15 20:31:02,575 [WARNING] respond.actions: [ALERT] CVE-2024-38474 level=critical score=88.4 cvss=9.8 - Apache HTTP Server Code Execution Vulnerability
+2026-12-15 20:31:02,575 [WARNING] respond.actions: [ALERT] CVE-2024-38476 level=critical score=88.4 cvss=9.8 - Apache HTTP Server Information Disclosure Vulnerability (CNVD-2024-36391)
+2026-12-15 20:31:02,575 [WARNING] respond.actions: [ALERT] CVE-2023-49210 level=critical score=78.4 cvss=9.8 - openssl npm package vulnerable to command execution
+2026-12-15 20:31:02,582 [INFO] report.export: wrote C:\Users\Andrei\hse\python\final-threat-monitor\output\report.csv
+2026-12-15 20:31:02,583 [INFO] report.export: wrote C:\Users\Andrei\hse\python\final-threat-monitor\output\report.json
+2026-12-15 20:31:02,586 [INFO] report.sequolog_export: wrote sequolog project C:\Users\Andrei\hse\python\final-threat-monitor\output\sequolog_project.json
+2026-12-15 20:31:02,588 [INFO] report.blacklist: wrote blacklist entries=3 -> C:\Users\Andrei\hse\python\final-threat-monitor\output\blacklist.txt, C:\Users\Andrei\hse\python\final-threat-monitor\output\blacklist.json
+2026-12-15 20:31:03,440 [INFO] threat_monitor: done findings=16

@@ -1,0 +1,11 @@
+{
+  "data": {
+    "ipAddress": "198.51.100.77",
+    "isWhitelisted": false,
+    "abuseConfidenceScore": 55,
+    "countryCode": "US",
+    "isp": "Demo Probe Network",
+    "totalReports": 9,
+    "numDistinctUsers": 4
+  }
+}

@@ -6,10 +6,12 @@ from pathlib import Path
 
 import config
 from analyze.threats import build_findings, pick_ips_for_vt, suspicious_ips
+from collect.abuseipdb import check_ips as check_abuse_ips
 from collect.suricata import events_to_frame, load_events
 from collect.virustotal import check_ips
 from collect.vulners_api import search_vulns
 from llm.triage import triage
+from report.blacklist import save_blacklist
 from report.charts import save_charts
 from report.export import save_reports
 from respond.actions import react
@@ -81,6 +83,19 @@ def run(
             f"suspicious={r.get('suspicious')} owner={r.get('as_owner')}"
         )
 
+    print(f"AbuseIPDB check: {ips}")
+    try:
+        abuse_results = check_abuse_ips(ips, demo=demo)
+    except Exception as e:
+        log.exception("AbuseIPDB failed, continue without it: %s", e)
+        print(f"[AbuseIPDB] error, continue: {e}")
+        abuse_results = []
+    for r in abuse_results:
+        print(
+            f"  {r.get('ip')}: abuse_confidence={r.get('abuse_confidence')} "
+            f"reports={r.get('total_reports')} isp={r.get('isp')}"
+        )
+
     try:
         vulns = search_vulns(demo=demo)
     except Exception as e:
@@ -91,7 +106,7 @@ def run(
     for v in vulns[:5]:
         print(f"  {v.get('id')} cvss={v.get('cvss')} {v.get('title')}")
 
-    findings = build_findings(hot, vt_results, vulns)
+    findings = build_findings(hot, vt_results, vulns, abuse_results=abuse_results)
     print(f"findings: {len(findings)}")
     for f in findings[:5]:
         print(
@@ -109,6 +124,12 @@ def run(
     report_paths = save_reports(
         findings, llm_text, config.OUTPUT_DIR, fmt=fmt, events=events
     )
+    try:
+        bl_paths = save_blacklist(findings, config.OUTPUT_DIR)
+        report_paths.extend(bl_paths)
+    except Exception as e:
+        log.exception("blacklist export failed, continue: %s", e)
+        print(f"[blacklist] error, continue: {e}")
     chart_paths = save_charts(
         hot, vulns, config.OUTPUT_DIR, lang=lang, findings=findings
     )

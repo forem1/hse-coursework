@@ -1,0 +1,50 @@
+{
+  "generated_at": "2026-12-15T19:31:02Z",
+  "format": "threat-monitor-blacklist-v1",
+  "description": "IP blocklist for routers. Fetch blacklist.txt (one IP per line) or blacklist.json and add entries to a firewall deny/address-list. Suggested TTL is ttl_sec per entry (default 86400). Example MikroTik idea: /tool fetch url=... dst-path=blacklist.txt then import lines into address-list with timeout.",
+  "count": 3,
+  "entries": [
+    {
+      "ip": "185.220.101.45",
+      "risk_score": 100.0,
+      "risk_level": "critical",
+      "action": "block",
+      "ttl_sec": 86400,
+      "sources": [
+        "suricata",
+        "virustotal",
+        "abuseipdb"
+      ],
+      "vt_malicious": 8,
+      "abuse_confidence": 88
+    },
+    {
+      "ip": "198.51.100.77",
+      "risk_score": 89.0,
+      "risk_level": "critical",
+      "action": "block",
+      "ttl_sec": 86400,
+      "sources": [
+        "suricata",
+        "virustotal",
+        "abuseipdb"
+      ],
+      "vt_malicious": 6,
+      "abuse_confidence": 55
+    },
+    {
+      "ip": "45.33.32.156",
+      "risk_score": 70.0,
+      "risk_level": "critical",
+      "action": "block",
+      "ttl_sec": 86400,
+      "sources": [
+        "suricata",
+        "virustotal",
+        "abuseipdb"
+      ],
+      "vt_malicious": 4,
+      "abuse_confidence": 30
+    }
+  ]
+}

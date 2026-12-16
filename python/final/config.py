@@ -22,6 +22,7 @@ REPORT_FORMAT = os.getenv("REPORT_FORMAT", "both").strip().lower() or "both"
 
 VT_API_KEY = os.getenv("VT_API_KEY", "").strip()
 VULNERS_API_KEY = os.getenv("VULNERS_API_KEY", "").strip()
+ABUSEIPDB_API_KEY = os.getenv("ABUSEIPDB_API_KEY", "").strip()
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
 LLM_API_KEY = os.getenv("LLM_API_KEY", "").strip()

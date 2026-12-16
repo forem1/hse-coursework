@@ -56,10 +56,12 @@ def build_findings(
     hot: pd.DataFrame,
     vt_results: list[dict],
     vulns: list[dict],
+    abuse_results: list[dict] | None = None,
 ) -> list[dict]:
-    """Correlate Suricata <-> VT by IP; Vulners audit hits get CVSS-based score."""
+    """Correlate Suricata <-> VT/AbuseIPDB by IP; Vulners audit hits get CVSS score."""
     findings = []
     vt_map = {r["ip"]: r for r in vt_results}
+    abuse_map = {r["ip"]: r for r in (abuse_results or []) if r.get("ip")}
     fallback_counts: dict[str, int] = {}
     for v in vulns:
         cid = str(v.get("id") or "")
@@ -69,20 +71,29 @@ def build_findings(
     for _, row in hot.iterrows():
         ip = row["src_ip"]
         vt = vt_map.get(ip, {})
+        abuse = abuse_map.get(ip, {})
         mal = int(vt.get("malicious") or 0)
         sus = int(vt.get("suspicious") or 0)
+        abuse_conf = int(abuse.get("abuse_confidence") or 0)
         alerts = int(row["alerts"])
         dns_q = int(row["dns_queries"])
-        if mal == 0 and alerts == 0 and dns_q < config.DNS_QUERY_THRESHOLD:
+        if (
+            mal == 0
+            and abuse_conf == 0
+            and alerts == 0
+            and dns_q < config.DNS_QUERY_THRESHOLD
+        ):
             continue
 
-        score = network_risk_score(alerts, dns_q, mal, sus)
+        score = network_risk_score(alerts, dns_q, mal, sus, abuse_confidence=abuse_conf)
         level = risk_level(score)
         sources = ["suricata"]
-        if vt and not vt.get("skipped") and vt.get("raw_ok") is not False:
+        if vt and not vt.get("skipped") and (vt.get("raw_ok") is not False or mal or sus):
             sources.append("virustotal")
-        elif vt and (mal or sus):
-            sources.append("virustotal")
+        if abuse and not abuse.get("skipped") and (
+            abuse.get("raw_ok") is not False or abuse_conf
+        ):
+            sources.append("abuseipdb")
 
         findings.append(
             {
@@ -93,6 +104,8 @@ def build_findings(
                 "vt_malicious": mal,
                 "vt_suspicious": sus,
                 "vt_owner": vt.get("as_owner"),
+                "abuse_confidence": abuse_conf,
+                "abuse_total_reports": abuse.get("total_reports"),
                 "risk_score": score,
                 "risk_level": level,
                 # keep old field for compatibility

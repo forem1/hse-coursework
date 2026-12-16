@@ -1,0 +1,11 @@
+{
+  "data": {
+    "ipAddress": "185.220.101.45",
+    "isWhitelisted": false,
+    "abuseConfidenceScore": 88,
+    "countryCode": "DE",
+    "isp": "Demo Tor Exit",
+    "totalReports": 42,
+    "numDistinctUsers": 12
+  }
+}

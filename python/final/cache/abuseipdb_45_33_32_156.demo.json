@@ -1,0 +1,11 @@
+{
+  "data": {
+    "ipAddress": "45.33.32.156",
+    "isWhitelisted": false,
+    "abuseConfidenceScore": 30,
+    "countryCode": "US",
+    "isp": "Demo Cloud Hosting",
+    "totalReports": 3,
+    "numDistinctUsers": 2
+  }
+}

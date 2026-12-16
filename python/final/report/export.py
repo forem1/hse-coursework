@@ -33,6 +33,7 @@ def save_reports(
                 "alerts": f.get("alerts"),
                 "dns_queries": f.get("dns_queries"),
                 "vt_malicious": f.get("vt_malicious"),
+                "abuse_confidence": f.get("abuse_confidence"),
                 "risk_score": f.get("risk_score"),
                 "risk_level": f.get("risk_level"),
                 "severity": f.get("severity"),
@@ -56,7 +57,10 @@ def save_reports(
             "llm_triage": llm_text,
             "finding_count": len(findings),
             "risk_formula": {
-                "network": "min(100, alerts*10 + dns*2 + vt_malicious*8 + vt_suspicious*3)",
+                "network": (
+                    "min(100, alerts*10 + dns*2 + vt_malicious*8 + vt_suspicious*3 "
+                    "+ min(40, abuse_confidence*0.4))"
+                ),
                 "vulnerability": "min(100, cvss*8 + (10 if seen_in_2+_audits else 0))",
                 "levels": {
                     "critical": "score >= 70",
@@ -64,6 +68,13 @@ def save_reports(
                     "medium": "score >= 15",
                     "low": "score < 15",
                 },
+            },
+            "router_blacklist": {
+                "files": ["blacklist.txt", "blacklist.json"],
+                "note": (
+                    "Routers may periodically download these files and apply "
+                    "firewall deny / address-list rules (see blacklist.json description)."
+                ),
             },
         }
         with json_path.open("w", encoding="utf-8") as f:
